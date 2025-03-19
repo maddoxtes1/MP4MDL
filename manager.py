@@ -17,7 +17,7 @@ class manager:
 
         self.success_path = f"{self.download_path}/success"
         if not os.path.exists(self.success_path):
-            os.makedirs(self.success_path)
+            os.makedirs(self.success_path, exist_ok=True)
     
         # Génère un UUID basé sur l'URL pour avoir le même nom pour la même URL
         random_name = str(uuid.uuid5(uuid.NAMESPACE_URL, self.url))
