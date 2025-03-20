@@ -7,13 +7,20 @@ import requests
 import re
 
 class mp4_downloader:
-    def __init__(self, headers, url, file_name, logger=None):
+    def __init__(self, headers, url, file_name, logger=None, use_proxy=False, proxy_url=None, proxy_port=None):
         if logger is None:
             self.logger = logging.getLogger("MP4 Downloader")
         else:
             self.logger = logger
         try:
-            http = urllib3.PoolManager()
+            if use_proxy and proxy_url and proxy_port:
+                proxy = f"http://{proxy_url}:{proxy_port}"
+                http = urllib3.ProxyManager(proxy)
+                self.logger.info(f"Utilisation du proxy : {proxy}")
+            else:
+                http = urllib3.PoolManager()
+                self.logger.info("Téléchargement sans proxy")
+
             urllib3_logger = logging.getLogger("urllib3")
             urllib3_logger.setLevel(logging.WARNING)
             start_byte = os.path.getsize(file_name) if os.path.exists(file_name) else 0
@@ -77,7 +84,7 @@ class mp4_downloader:
             return
 
 class Segment_Downloader:
-    def __init__(self, segments, segments_txt, headers, logger=None):
+    def __init__(self, segments, segments_txt, headers, logger=None, use_proxy=False, proxy_url=None, proxy_port=None):
         if logger is None:
             self.logger = logging.getLogger("Segment Downloader")
         else:
@@ -89,6 +96,9 @@ class Segment_Downloader:
         self.timeout = 30
         self.chunk_size = 1048576  # 1MB chunks
         self.max_workers = min(4, len(segments))  # Adapte le nombre de workers au nombre de segments
+        self.use_proxy = use_proxy
+        self.proxy_url = proxy_url
+        self.proxy_port = proxy_port
 
     def get_existing_segments(self):
         """Récupère la liste des segments déjà téléchargés"""
@@ -136,7 +146,23 @@ class Segment_Downloader:
                 os.remove(filename)
                 self.logger.debug(f"Segment {filename} déjà téléchargé a été supprimé")
 
-            response = requests.get(url, stream=True, headers=self.headers, timeout=self.timeout)
+            # Configuration du proxy si activé
+            proxies = None
+            if self.use_proxy and self.proxy_url and self.proxy_port:
+                proxy = f"http://{self.proxy_url}:{self.proxy_port}"
+                proxies = {
+                    "http": proxy,
+                    "https": proxy
+                }
+                self.logger.debug(f"Utilisation du proxy : {proxy}")
+
+            response = requests.get(
+                url, 
+                stream=True, 
+                headers=self.headers, 
+                timeout=self.timeout,
+                proxies=proxies
+            )
             response.raise_for_status()
             
             # Vérifie l'espace disponible de manière compatible avec tous les OS
