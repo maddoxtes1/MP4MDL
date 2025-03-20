@@ -105,6 +105,3 @@ class manager:
             return status
         else:
             return False
-
-
-
