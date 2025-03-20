@@ -125,10 +125,10 @@ class Segment_Downloader:
 
     def download_segment(self, url, filename, retry_count=0):
         try:
-            # Vérifie si le segment existe déjà
+            # Vérifie si le segment existe déjà si oui le supprime
             if os.path.exists(filename):
-                self.logger.debug(f"Segment {filename} déjà téléchargé, ignoré")
-                return True
+                os.remove(filename)
+                self.logger.debug(f"Segment {filename} déjà téléchargé a été supprimé")
 
             response = requests.get(url, stream=True, headers=self.headers, timeout=self.timeout)
             response.raise_for_status()
@@ -145,6 +145,10 @@ class Segment_Downloader:
                 for chunk in response.iter_content(chunk_size=self.chunk_size):
                     if chunk:
                         file.write(chunk)
+            
+            if os.path.getsize(filename) == 0:
+                self.logger.error(f"Le segment {filename} est vide")
+                return False
             
             # Ajoute le nouveau segment au fichier segments.txt
             self.update_segments_txt(filename)
