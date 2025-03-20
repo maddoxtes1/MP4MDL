@@ -8,8 +8,11 @@ import logging
 import shutil
 
 class manager:
-    def __init__(self, download_path, url):
-        self.logger = logging.getLogger("Download Manager")
+    def __init__(self, download_path, url, logger=None):
+        if logger is None:
+            self.logger = logging.getLogger("Download Manager")
+        else:
+            self.logger = logger
         site = {"video.sibnet.ru": self.sibnet, "vidmoly.to": self.vidmoly, "oneupload.to": self.oneupload, "sendvid.com": self.sendvid}
         self.download_path = download_path
         self.url = url
@@ -63,10 +66,10 @@ class manager:
             self.logger.error(f"Erreur lors de la suppression du dossier temporaire: {e}")
     
     def sibnet(self):
-        mp4_url = sibnet_scrap(self.url)
+        mp4_url = sibnet_scrap(self.url, self.logger)
         if mp4_url:
             headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36", "Referer": f"https://video.sibnet.ru"}
-            status = mp4_downloader(headers, mp4_url, self.file_name)
+            status = mp4_downloader(headers, mp4_url, self.file_name, self.logger)
             return status
         else:
             return False
@@ -77,11 +80,11 @@ class manager:
         segments_txt = f"{self.temp_path}/segments.txt"
         if not os.path.exists(segmentation_path):
             os.makedirs(segmentation_path)
-        segments = vidmoly_scrap(self.url, segmentation_path)
+        segments = vidmoly_scrap(self.url, segmentation_path, self.logger)
 
-        downloader = Segment_Downloader(segments=segments, headers=headers, segments_txt=segments_txt)
+        downloader = Segment_Downloader(segments=segments, headers=headers, segments_txt=segments_txt, logger=self.logger)
         downloader.download_segments_in_parallel()
-        status = merge_segments(self.file_name, self.temp_path)
+        status = merge_segments(self.file_name, self.temp_path, self.logger)
         return status
     
     def oneupload(self):
@@ -92,16 +95,16 @@ class manager:
             os.makedirs(segmentation_path)
         segments = oneupload_scrap(self.url, segmentation_path)
 
-        downloader = Segment_Downloader(segments=segments, headers=headers, segments_txt=segments_txt)
+        downloader = Segment_Downloader(segments=segments, headers=headers, segments_txt=segments_txt, logger=self.logger)
         downloader.download_segments_in_parallel()
-        status = merge_segments(self.file_name, self.temp_path)
+        status = merge_segments(self.file_name, self.temp_path, self.logger)
         return status
 
     def sendvid(self):
-        mp4_url = sendvid_scrap(self.url)
+        mp4_url = sendvid_scrap(self.url, self.logger)
         if mp4_url:
             headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36", "Referer": f"https://sendvid.com"}
-            status = mp4_downloader(headers, mp4_url, self.file_name)
+            status = mp4_downloader(headers, mp4_url, self.file_name, self.logger)
             return status
         else:
             return False

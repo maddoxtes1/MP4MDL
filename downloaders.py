@@ -7,8 +7,11 @@ import requests
 import re
 
 class mp4_downloader:
-    def __init__(self, headers, url, file_name):
-        self.logger = logging.getLogger("MP4 Downloader")
+    def __init__(self, headers, url, file_name, logger=None):
+        if logger is None:
+            self.logger = logging.getLogger("MP4 Downloader")
+        else:
+            self.logger = logger
         try:
             http = urllib3.PoolManager()
             urllib3_logger = logging.getLogger("urllib3")
@@ -74,11 +77,14 @@ class mp4_downloader:
             return
 
 class Segment_Downloader:
-    def __init__(self, segments, segments_txt, headers):
+    def __init__(self, segments, segments_txt, headers, logger=None):
+        if logger is None:
+            self.logger = logging.getLogger("Segment Downloader")
+        else:
+            self.logger = logger
         self.segments = segments
         self.segments_txt = segments_txt
         self.headers = headers
-        self.logger = logging.getLogger("Segment Downloader")
         self.max_retries = 3
         self.timeout = 30
         self.chunk_size = 1048576  # 1MB chunks

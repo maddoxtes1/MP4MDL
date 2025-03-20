@@ -4,8 +4,11 @@ import subprocess
 import logging
 
 
-def verify_segments(segmentation_path):
-    logger = logging.getLogger("Segmentation Verifier")
+def verify_segments(segmentation_path, logger=None):
+    if logger is None:
+        logger = logging.getLogger("Segmentation Verifier")
+    else:
+        logger = logger
     try:
         ts_files = [f for f in os.listdir(segmentation_path) if f.endswith(".ts")]
         if not ts_files:
@@ -29,8 +32,11 @@ def verify_segments(segmentation_path):
         logger.error(f"Erreur lors de la vérification des segments : {str(e)}")
         return False
 
-def merge_segments(path, temps_path):
-    logger = logging.getLogger("Segmentation Merger")
+def merge_segments(path, temps_path, logger=None):
+    if logger is None:
+        logger = logging.getLogger("Segmentation Merger")
+    else:
+        logger = logger
     try:
         file_list_path = os.path.join(temps_path, "segments.txt")
         segmentation_path = os.path.join(temps_path, "segmentation")

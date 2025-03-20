@@ -3,8 +3,11 @@ from bs4 import BeautifulSoup
 import logging
 import re
 
-def sibnet_scrap(url):
-    logger = logging.getLogger("Sibnet Scraper")
+def sibnet_scrap(url, logger=None):
+    if logger is None:
+        logger = logging.getLogger("Sibnet Scraper")
+    else:
+        logger = logger
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36", "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8", "Accept-Encoding": "gzip, deflate, br", "Connection": "keep-alive", "Upgrade-Insecure-Requests": "1"}
     
     try:
@@ -39,8 +42,11 @@ def sibnet_scrap(url):
         logger.error(f"Erreur inattendue: {e}")
         return None
 
-def vidmoly_scrap(url, segmentation_path):
-    logger = logging.getLogger("Vidmoly Scraper")
+def vidmoly_scrap(url, segmentation_path, logger=None):
+    if logger is None:
+        logger = logging.getLogger("Vidmoly Scraper")
+    else:
+        logger = logger
     headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3',"Referer": "https://vidmoly.to/"}
 
     def make_request(url, error_message):
@@ -108,8 +114,11 @@ def vidmoly_scrap(url, segmentation_path):
     return [(url, f"{segmentation_path}seg-{i+1}.ts") 
             for i, url in enumerate(segment_urls)]
 
-def oneupload_scrap(url, segmentation_path):
-    logger = logging.getLogger("Oneupload Scraper")
+def oneupload_scrap(url, segmentation_path, logger=None):
+    if logger is None:
+        logger = logging.getLogger("Oneupload Scraper")
+    else:
+        logger = logger
     headers = {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3',
         "Referer": "https://oneupload.net/"
@@ -180,8 +189,11 @@ def oneupload_scrap(url, segmentation_path):
     return [(url, f"{segmentation_path}seg-{i+1}.ts") 
             for i, url in enumerate(segment_urls)]
 
-def sendvid_scrap(url):
-    logger = logging.getLogger("Sendvid Scraper")
+def sendvid_scrap(url, logger=None):
+    if logger is None:
+        logger = logging.getLogger("Sendvid Scraper")
+    else:
+        logger = logger
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36", "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8", "Accept-Encoding": "gzip, deflate, br", "Connection": "keep-alive", "Upgrade-Insecure-Requests": "1"}
     try:
         response = requests.get(url, headers=headers)
