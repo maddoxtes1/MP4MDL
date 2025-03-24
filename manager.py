@@ -1,6 +1,6 @@
-from .scrap import *
-from .downloaders import *
-from .segmentation import *
+from scrap import *
+from downloaders import *
+from segmentation import *
 from urllib.parse import urlparse
 import os
 import uuid
