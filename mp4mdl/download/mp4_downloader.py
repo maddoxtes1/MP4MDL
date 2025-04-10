@@ -17,10 +17,7 @@ class mp4_downloader:
             http = urllib3.PoolManager()
             response = http.request('GET', self.url, headers=self.headers, preload_content=False)
             
-            if response.status == 403:
-                self.logger.error(f"Erreur 403 : {self.url} <-- si url est sibnet ses normal tu est banni pendant 2-5 jours")
-                return False
-            elif response.status != 200:
+            if response.status != 200:
                 self.logger.error(f"Erreur lors du téléchargement: {response.status}")
                 return False
             
