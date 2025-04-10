@@ -34,7 +34,12 @@ class segment_downloader:
             return True
             
         except ffmpeg.Error as e:
-            self.logger.error(f"Erreur ffmpeg : {e.stderr.decode()}")
+            error_message = e.stderr.decode()
+            if "403 Forbidden" in error_message:
+                self.logger.error(f"Erreur ffmpeg 403: Forbidden for url - {self.best_qualite_url}")
+                self.logger.debug(f"{self.headers_dict}, {self.best_qualite_url}, {self.file_name}")
+                return False
+            self.logger.error(f"Erreur ffmpeg : {error_message}")
             return False
         except Exception as e:
             self.logger.error(f"Erreur lors du téléchargement des segments : {e}")
