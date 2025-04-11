@@ -14,6 +14,8 @@ def oneupload(url, file_name, logger):
         return False
 
     best_qualite_url = get_best_qualite_url(m3u8_url=m3u8_url, headers=headers, logger=logger)
+    if not best_qualite_url:
+        return False
 
     downloader = segment_downloader(best_qualite_url=best_qualite_url, headers_dict=headers_dict, user_agent=user_agent, file_name=file_name, logger=logger)
     status = downloader.download_segments()
