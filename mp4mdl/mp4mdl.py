@@ -31,10 +31,14 @@ class mp4mdl:
             raise ValueError("Tous les paramètres sont requis")
             
         # Initialisation du logger
-        if title:
-            self.logger = logger or logging.getLogger(f"MP4mdl-{title}")
+        if logger is None:
+            if title:
+                self.logger = logging.getLogger(f"MP4mdl-{title}")
+            else:
+                self.logger = logging.getLogger(f"MP4mdl")
         else:
-            self.logger = logger or logging.getLogger(f"MP4mdl")
+            self.logger = logger
+
         
         # Normalisation des chemins
         self.download_path = os.path.normpath(download_path)
