@@ -52,10 +52,6 @@ print(f"Download status: {status}")
 
 For detailed usage instructions and examples, please visit our [Wiki](https://git.maddoxserv.com/maddox/MP4MDL/wiki#mp4mdl-wiki).
 
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
 ## License
 
 This project is free to use for any purpose, including commercial projects. You can:
