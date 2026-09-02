@@ -9,27 +9,35 @@ from .lecteur import *
 class mp4mdl:
     """
     Classe pour télécharger des vidéos depuis différents sites.
-    
+
     Args:
         download_path (str): Chemin où télécharger temporairement les fichiers
         final_path (str): Chemin final où déplacer les fichiers
         url (str): URL de la vidéo à télécharger
         logger (logging.Logger, optional): Logger personnalisé (par défaut, "MP4mdl" avec le titre "MP4mdl-{title})
-        title (str, optional): Titre pour le logger seulement si logger est None 
+        title (str, optional): Titre pour le logger seulement si logger est None
     """
-    
+
     SUPPORTED_SITES = {
         "video.sibnet.ru": (sibnet, ["url", "file_name", "logger"]),
         "vidmoly.to": (vidmoly, ["url", "file_name", "logger"]),
+        "vidmoly.biz": (vidmoly, ["url", "file_name", "logger"]),
+        "vidmoly.org": (vidmoly, ["url", "file_name", "logger"]),
+        "vidmoly.me": (vidmoly, ["url", "file_name", "logger"]),
+        "ansembed.net": (vidmoly, ["url", "file_name", "logger"]),
         "oneupload.to": (oneupload, ["url", "file_name", "logger"]),
-        "sendvid.com": (sendvid, ["url", "file_name", "logger"])
+        "sendvid.com": (sendvid, ["url", "file_name", "logger"]),
+        "uqload.vc": (uqload, ["url", "file_name", "logger"]),
+        "uqload.is": (uqload, ["url", "file_name", "logger"]),
+        "callistanise.com": (callistanise, ["url", "file_name", "logger"]),
+        "minochinos.com": (callistanise, ["url", "file_name", "logger"])
     }
-    
+
     def __init__(self, download_path, final_path, url, logger=None, title=None):
         # Validation des entrées
         if not all([download_path, final_path, url]):
             raise ValueError("Tous les paramètres sont requis")
-            
+
         # Initialisation du logger
         if logger is None:
             if title:
@@ -39,12 +47,12 @@ class mp4mdl:
         else:
             self.logger = logger
 
-        
+
         # Normalisation des chemins
         self.download_path = os.path.normpath(download_path)
         self.final_path = os.path.normpath(final_path)
         self.url = url
-        
+
         # Création du dossier temporaire
         self._setup_temp_directory()
 
@@ -89,5 +97,3 @@ class mp4mdl:
         self.temp_path = os.path.join(self.download_path, self.temp_name)
         os.makedirs(self.temp_path, exist_ok=True)
         self.file_name = os.path.join(self.temp_path, f"{self.temp_name}.mp4")
-
-        
