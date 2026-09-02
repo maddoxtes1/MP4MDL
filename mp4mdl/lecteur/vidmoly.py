@@ -10,7 +10,7 @@ def vidmoly(url, file_name, logger):
     'Origin': headers['Origin']
     }
 
-    match = [r'(https?://[^\s]+/master\.m3u8\?[^\s"]+)', r'(https?://[^\s]+/master\.m3u8)']
+    match = [r'(https?://[^\s]+/master\.m3u8\?[^\s\'"]+)', r'(https?://[^\s]+/master\.m3u8)']
     
     m3u8_url = get_m3u8_url(url=url, headers=headers, match= match, list_match=True, logger=logger)
     if not m3u8_url:
