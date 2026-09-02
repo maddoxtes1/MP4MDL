@@ -3,7 +3,7 @@ from bs4 import BeautifulSoup
 import re
 import jsbeautifier
 
-def get_m3u8_url(url, headers, match, logger, list_match=False):
+def get_m3u8_url(url, headers, match, logger, list_match=False, deobfuscate=False):
     if not match:
         logger.error("match non definis")
         return None
