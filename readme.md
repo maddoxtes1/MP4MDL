@@ -1,64 +1,117 @@
-# MP4MDL - Video Downloader Library
+# 🎬 MP4MDL - Video Downloader Library
 
-A Python library for downloading MP4 videos from various streaming websites. This library provides a simple and efficient way to download videos with progress tracking and error handling.
+**MP4MDL** est une bibliothèque Python optimisée pour télécharger des vidéos MP4 depuis divers sites de streaming. Cette bibliothèque fournit une interface simple et efficace pour le téléchargement de vidéos avec suivi de progression et gestion d'erreurs robuste.
 
-## Features
+## 🌐 Sites Supportés
 
-- Download videos from multiple supported websites
-- Progress tracking and status reporting
-- Customizable output paths and filenames
-- Error handling and logging support
-- Multi-threading support for batch downloads
+MP4MDL supporte **12 sites** de streaming populaires:
 
-## Requirements
+| # | Site | URL Format | Exemple |
+|---|------|-----------|---------|
+| 1 | **Sibnet** | `https://video.sibnet.ru/shell.php?videoid=NUM` | `https://video.sibnet.ru/shell.php?videoid=12345` |
+| 2 | **Vidmoly** | `https://nomdu.site/embed/NUM` | `https://vidmoly.to/embed/12345` |
+| 3 | **Vidmoly.biz** | `https://vidmoly.biz/embed/NUM` | `https://vidmoly.biz/embed/12345` |
+| 4 | **Vidmoly.org** | `https://vidmoly.org/embed/NUM` | `https://vidmoly.org/embed/12345` |
+| 5 | **Vidmoly.me** | `https://vidmoly.me/embed/NUM` | `https://vidmoly.me/embed/12345` |
+| 6 | **Ansembed.net** | `https://ansembed.net/embed/NUM` | `https://ansembed.net/embed/12345` |
+| 7 | **Oneupload** | `https://oneupload.to/embed/NUM` | `https://oneupload.to/embed/67890` |
+| 8 | **Sendvid** | `https://sendvid.com/watch/NUM` | `https://sendvid.com/watch/12345` |
+| 9 | **Uqload.vc** | `https://uqload.com/download-file-NUM.html` | `https://uqload.com/download-file-12345.html` |
+| 10 | **Uqload.is** | `https://uqload.com/download-file-NUM.html` | `https://uqload.com/download-file-12345.html` |
+| 11 | **Callistanise** | `https://nomdu.site/watch/NUM` | `https://callistanise.com/watch/12345` |
+| 12 | **Minochinos** | `https://nomdu.site/watch/NUM` | `https://minochinos.com/watch/12345` |
 
-- Python 3.6 or higher
-- FFMPEG (required for video processing)
-  - Windows: Download from [ffmpeg.org](https://ffmpeg.org/download.html)
-  - Linux: `sudo apt-get install ffmpeg`
-  - macOS: `brew install ffmpeg`
+👉 **Tableau complet:** [🌐 Sites Supportés]([wiki/sitesuporter.md](https://github.com/maddoxtes1/MP4MDL/wiki/2.-%F0%9F%8C%90-Sites-Support%C3%A9s))
 
-## Installation
+## 🚀 Installation Rapide
+
+### 🎬 Prérequis
+
+| Logiciel | Version | Note |
+|----------|---------|------|
+| Python | 3.6+ | Version minimale requise |
+| FFMPEG | Tout | **Obligatoire** pour le traitement vidéo |
+
+### Installation de MP4MDL:
 
 ```bash
 pip install mp4mdl
 ```
 
-## Quick Start
+---
+
+### Installation de FFMPEG
+
+**Windows avec Chocolatey:**
+```powershell
+choco install ffmpeg -y
+```
+
+**Windows sans Chocolatey:**
+1. Télécharger depuis [ffmpeg.org](https://ffmpeg.org/download.html)
+2. Extraire et ajouter au PATH système
+3. Vérifier : `ffmpeg -version`
+
+**Linux:**
+```bash
+sudo apt-get update
+sudo apt-get install ffmpeg
+```
+
+**macOS:**
+```bash
+brew install ffmpeg
+```
+
+---
+
+## 📖 Utilisation Rapide
+
+### Exemple Simple
 
 ```python
 from mp4mdl import mp4mdl
 
-# Basic usage
-url = "https://video.sibnet.ru/shell.php?videoid=1234567"
+# URL de la vidéo à télécharger
+url = "https://video.sibnet.ru/shell.php?videoid=12345"
+
+# Créer un instance du downloader
 downloader = mp4mdl(
-    download_path="/path/to/temp",
-    final_path="/path/to/output/video.mp4",
-    url=url,
-    title="my_video"
+    download_path=r"F:\temp",           # Dossier temporaire
+    final_path=r"F:\final\test.mp4",    # Dossier final
+    url=url,                            # URL de la vidéo
+    title="test_video"                  # Nom pour le logger
 )
+
+# Lancer le téléchargement
 status = downloader.download()
-print(f"Download status: {status}")
+print(f"Statut du téléchargement: {status}")
 ```
 
-## Supported Websites
+### Sortie Possible
 
-- [video.sibnet.ru](https://video.sibnet.ru)
-- [vidmoly.to](https://vidmoly.to)
-- [oneupload.to](https://oneupload.to)
-- [sendvid.com](https://sendvid.com)
+- `True` - Téléchargement réussi ✅
+- `False` - Échec du téléchargement ❌
 
-## Documentation
+---
 
-For detailed usage instructions and examples, please visit our [Wiki](https://git.maddoxserv.com/maddox/MP4MDL/wiki#mp4mdl-wiki).
+## 📄 Licence
 
-## License
+Cette bibliothèque est sous licence **MIT**. Vous pouvez l'utiliser librement:
 
-This project is free to use for any purpose, including commercial projects. You can:
-- Use it in your own projects
-- Modify it as needed
-- Share it with others
-- Use it commercially
-- Use it in private projects
+- ✅ Usage personnel
+- ✅ Modification du code
+- ✅ Usage commercial
+- ✅ Distribution
+- ✅ Usage privé
 
-No attribution is required, but it's always appreciated! Feel free to use this library without any worries about licensing issues.
+Aucune attribution requise, mais elle est appréciée !
+
+---
+
+## 🤝 Support
+
+Pour de l'aide supplémentaire:
+
+- **Documentation complète**: [wiki](https://github.com/maddoxtes1/MP4MDL/wiki/1.-MP4MDL-Wiki-%E2%80%90-Accueil)
+- **Signaler un bug**: GitHub Issues
