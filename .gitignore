@@ -53,6 +53,7 @@ test.py
 _pycache_/
 proxy/
 setup.py
-tesasdf.py
+test queue.py
+
 
 pull_command
