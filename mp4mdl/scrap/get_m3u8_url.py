@@ -7,7 +7,7 @@ def get_m3u8_url(url, headers, match, logger, list_match=False, deobfuscate=Fals
     if not match:
         logger.error("match non definis")
         return None
-    
+
     try:
         response = requests.get(url, headers=headers, allow_redirects=True)
         response.raise_for_status()
@@ -15,17 +15,17 @@ def get_m3u8_url(url, headers, match, logger, list_match=False, deobfuscate=Fals
     except Exception as e:
         logger.error(f"Erreur lors de la récupération de l'URL m3u8: {e}")
         return None
-    
+
     if list_match:
         if deobfuscate:
             scrip, urls = match
             for m in scrip:
-                for u in urls: 
+                for u in urls:
                     m3u8_url = find_match_deofuscate(soup, (m, u), logger)
                     if m3u8_url:
                         return m3u8_url
             return None
-        else:   
+        else:
             for m in match:
                 m3u8_url = find_match(soup, m, logger)
                 if m3u8_url:
@@ -33,7 +33,7 @@ def get_m3u8_url(url, headers, match, logger, list_match=False, deobfuscate=Fals
             return None
     else:
         if deobfuscate:
-            m3u8_url = find_match_deofuscate(soup, match, logger)
+            return find_match_deofuscate(soup, match, logger)
         else:
             return find_match(soup, match, logger)
 
