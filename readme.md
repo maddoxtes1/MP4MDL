@@ -93,6 +93,61 @@ print(f"Statut du téléchargement: {status}")
 - `True` - Téléchargement réussi ✅
 - `False` - Échec du téléchargement ❌
 
+### Pourquoi ça a échoué (0.2.0)
+
+Après un `False`, `downloader.reason` dit pourquoi, et `downloader.error` donne le message :
+
+| `reason` | Sens | Le lien est mort ? |
+|---|---|---|
+| `not_found` | La page ou le fichier n'existe plus (404 / 410) | oui |
+| `no_video` | La page répond, mais sans vidéo dedans | oui |
+| `blocked` | Refusé (403 / 429) : IP ou en-têtes | non |
+| `network` | Coupure, délai dépassé, erreur 5xx | non |
+| `unsupported` | Lecteur que mp4mdl ne sait pas lire | non |
+| `file` | Problème disque | non |
+| `unknown` | Erreur inattendue | non |
+
+`downloader.link_dead` vaut `True` pour `not_found` et `no_video`.
+
+### Avancement (0.2.0)
+
+```python
+def avancement(event):
+    # event = {"stage": "resolve" | "download" | "move" | "done", "percent": 42.5 ou None,
+    #          "downloaded": octets, "total": octets ou None, "speed": octets/s ou None,
+    #          "position": secondes faites ou None, "duration": durée totale ou None}
+    print(event["stage"], event["percent"])
+
+downloader.download(progress=avancement)
+```
+
+Au plus deux appels par seconde, plus un à chaque changement d'étape. Une erreur dans votre fonction n'arrête pas le téléchargement.
+
+### Lecteurs supportés (0.2.0)
+
+```python
+from mp4mdl import supported_hosts, supports
+
+supported_hosts()                              # frozenset des domaines
+supports("https://vidmoly.to/embed-x.html")    # True
+```
+
+Pour ajouter un lecteur : une ligne dans `SUPPORTED_SITES` (`mp4mdl/mp4mdl.py`), puis une nouvelle version.
+
+### En ligne de commande
+
+```bash
+mp4mdl "https://vidmoly.to/embed-x.html" episode.mp4
+mp4mdl --hosts
+mp4mdl --version
+```
+
+### Tests
+
+```bash
+python -m unittest discover -s tests -t .
+```
+
 ---
 
 ## 📄 Licence

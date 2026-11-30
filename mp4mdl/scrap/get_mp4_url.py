@@ -1,56 +1,33 @@
-import requests
 from bs4 import BeautifulSoup
 import re
 
+from ..errors import DownloadError, NO_VIDEO, UNKNOWN
+from ..fetch import get_page
+
 
 def get_mp4_url(url, headers, logger, match=None, meta=None):
+    """URL du fichier mp4 trouvée dans la page du lecteur (par regex dans un script, ou balise meta).
+    Lève DownloadError : page en erreur (not_found / blocked / network) ou aucune vidéo (no_video)."""
     if not match and not meta:
         logger.error("match ou meta non definis")
-        return None
-    
-    try:
-        response = requests.get(url, headers=headers)
-        response.raise_for_status()
-        soup = BeautifulSoup(response.content, 'html.parser')
-    except requests.RequestException as e:
-        logger.error(f"Erreur lors de la requête HTTP: {e}")
-        return None
-    except Exception as e:
-        logger.error(f"Erreur inattendue: {e}")
-        return None
-    
+        raise DownloadError(UNKNOWN, "match ou meta non défini")
+
+    response = get_page(url, headers, logger)
+    soup = BeautifulSoup(response.content, 'html.parser')
+
     if match:
-        scripts = soup.find_all('script', type="text/javascript")
-        
-        if not scripts:
-            logger.error("Aucun script JavaScript trouvé dans la page")
-            return None
-        
-        for script in scripts:
+        for script in soup.find_all('script', type="text/javascript"):
             script_content = script.string
             if script_content:
                 matchs = re.search(match, script_content)
-                if matchs:
-                    video_url = matchs.group(1)
-                    if not video_url:
-                        logger.error("URL de la vidéo non trouvée dans le script")
-                        return None
-                    else:
-                        return video_url
-    elif meta:
-        meta_tag = soup.find("meta", property=meta)
+                if matchs and matchs.group(1):
+                    return matchs.group(1)
+        logger.error("URL de la vidéo non trouvée dans les scripts de la page")
+        raise DownloadError(NO_VIDEO, "aucune vidéo dans la page du lecteur")
 
-        if not meta_tag:
-            logger.error("Aucune vidéo trouvée dans la page")
-            return None
-        
-        video_url = meta_tag['content']
-        if not video_url:
-            logger.error("URL de la vidéo non trouvée")
-            return None
-            
-        return video_url
-    else:
-        logger.error("Aucun match ou meta trouvé")
-        return None
-                    
+    meta_tag = soup.find("meta", property=meta)
+    video_url = meta_tag.get('content') if meta_tag else None
+    if not video_url:
+        logger.error("Aucune vidéo trouvée dans la page")
+        raise DownloadError(NO_VIDEO, "aucune vidéo dans la page du lecteur")
+    return video_url

@@ -1,16 +1,27 @@
 import re
-import requests
+
+from ..errors import DownloadError, NO_VIDEO
+from ..fetch import get_page
 
 
 def get_best_qualite_url(m3u8_url, headers, logger):
-    try:
-        response = requests.get(m3u8_url, headers=headers, timeout=30)
-        response.raise_for_status()
-    except Exception as e:
-        logger.error(f"Erreur lors de la récupération de l'URL m3u8: {e}")
-        return None
+    """Meilleure variante d'une master playlist (hauteur, largeur, puis débit).
+    Lève DownloadError si la playlist est en erreur ou vide."""
+    response = get_page(m3u8_url, headers, logger)
+    best_url = pick_best_variant(response.text, logger)
+    if best_url:
+        return best_url
 
-    lines = [line.strip() for line in response.text.splitlines()]
+    # Pas de master playlist : si c'est déjà une playlist de segments, on l'utilise telle quelle
+    if "#EXTINF" in response.text:
+        logger.debug("Playlist sans variantes, utilisation directe.")
+        return m3u8_url
+
+    raise DownloadError(NO_VIDEO, "playlist m3u8 vide")
+
+
+def pick_best_variant(text, logger=None):
+    lines = [line.strip() for line in text.splitlines()]
     best_url = None
     best_score = None
 
@@ -39,13 +50,6 @@ def get_best_qualite_url(m3u8_url, headers, logger):
             best_score = score
             best_url = lines[j]
 
-    if best_url:
+    if best_url and logger:
         logger.debug(f"Meilleure qualité choisie {best_score} : {best_url}")
-        return best_url
-
-    # Pas de master playlist : si c'est déjà une playlist de segments, on l'utilise telle quelle
-    if "#EXTINF" in response.text:
-        logger.debug("Playlist sans variantes, utilisation directe.")
-        return m3u8_url
-
-    return None
+    return best_url
