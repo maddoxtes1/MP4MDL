@@ -75,8 +75,9 @@ class mp4mdl:
         self.reason = None
         self.error = None
 
-        # Le dossier temporaire est créé au moment du téléchargement
-        self.temp_name = str(uuid.uuid5(uuid.NAMESPACE_URL, self.url))
+        # Le dossier temporaire est créé au moment du téléchargement. Un nom unique par
+        # téléchargement : deux threads sur la même URL ne se marchent pas dessus.
+        self.temp_name = uuid.uuid4().hex
         self.temp_path = os.path.join(self.download_path, self.temp_name)
         self.file_name = os.path.join(self.temp_path, f"{self.temp_name}.mp4")
 
