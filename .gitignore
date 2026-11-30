@@ -57,3 +57,4 @@ test queue.py
 
 
 pull_command
+pull_command.env
