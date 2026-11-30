@@ -54,7 +54,7 @@ _pycache_/
 proxy/
 setup.py
 test queue.py
-
+tests
 
 pull_command
 pull_command.env
